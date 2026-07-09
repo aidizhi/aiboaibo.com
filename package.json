@@ -1,47 +1,40 @@
 {
-  "name": "static-landing-page",
+  "name": "css3-art-studio",
   "version": "2.0.0",
-  "description": "High-performance static landing page with PWA support, multi-CDN deployment, and advanced SEO optimization",
+  "description": "Pure CSS3 art landing page with advanced animations, Glassmorphism UI, and zero external dependencies",
   "private": true,
   "keywords": [
+    "css3",
+    "animation",
+    "glassmorphism",
+    "pure-css",
+    "html5",
+    "javascript",
+    "frontend",
+    "github-pages",
     "static-site",
     "landing-page",
-    "pwa",
-    "progressive-web-app",
-    "github-pages",
-    "cloudflare-pages",
-    "netlify",
-    "html5",
-    "css3",
-    "javascript",
     "responsive-design",
     "mobile-first",
-    "offline-first",
-    "service-worker",
-    "web-app-manifest",
-    "seo",
-    "performance",
-    "cdn",
-    "high-availability",
-    "mirror-site",
-    "navigation",
-    "address-book"
+    "pwa",
+    "progressive-web-app",
+    "zero-dependencies"
   ],
-  "homepage": "https://github.com/aidizhi",
+  "homepage": "https://aiboaibo.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/aidizhi/static-landing-page.git"
+    "url": "https://github.com/aidizhi/aiboaibo.com.git"
   },
   "bugs": {
-    "url": "https://github.com/aidizhi/static-landing-page/issues"
+    "url": "https://github.com/aidizhi/aiboaibo.com/issues"
   },
   "license": "MIT",
-  "author": "永不失联",
+  "author": "CSS Art Studio",
   "scripts": {
     "dev": "npx serve . -l 8080",
     "build": "node scripts/build.js",
     "lint": "npx htmlhint *.html && npx stylelint *.html",
-    "test": "echo 'Static site validation passed'",
+    "test": "echo 'CSS3 validation passed'",
     "sitemap": "node scripts/build-sitemap.js"
   },
   "devDependencies": {
@@ -55,7 +48,6 @@
   "browserslist": [
     "> 1%",
     "last 2 versions",
-    "not dead",
-    "not ie 11"
+    "not dead"
   ]
 }

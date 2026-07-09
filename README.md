@@ -39,9 +39,10 @@
 
 | 技术 | 说明 |
 |------|------|
-| HTML5 | 语义化标签，无障碍支持 |
-| CSS3 | 渐变背景、暗黑模式、响应式布局 |
-| Vanilla JS | 无框架依赖，极致轻量 |
+| HTML5 | 语义化标签，无障碍支持，ARIA 完整覆盖 |
+| CSS3 | 纯 CSS 动画系统，渐变/变换/滤镜/混合模式 |
+| Vanilla JS | 零外部依赖，极致轻量，ES2022+ |
+| Glassmorphism | 玻璃态 UI 设计，Backdrop Filter 毛玻璃 |
 | GitHub Pages | 主站点托管，全球 CDN 加速 |
 | Cloudflare Pages | 边缘节点部署，自动镜像 |
 | Netlify | 自动构建部署，全球加速 |

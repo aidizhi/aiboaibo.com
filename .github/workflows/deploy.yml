@@ -1,9 +1,7 @@
-name: Deploy Static Site
+name: Deploy CSS3 Art Studio
 
 on:
   push:
-    branches: [main, master]
-  pull_request:
     branches: [main, master]
 
 permissions:
@@ -26,7 +24,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Install dependencies
         run: npm ci || npm install
