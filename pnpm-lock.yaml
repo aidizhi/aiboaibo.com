@@ -1,0 +1,21 @@
+lockfileVersion: '6.0'
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+dependencies:
+  devDependencies:
+    parcel:
+      specifier: ^2.11.0
+      version: 2.11.0
+    postcss:
+      specifier: ^8.4.32
+      version: 8.4.32
+    autoprefixer:
+      specifier: ^10.4.16
+      version: 10.4.16
+    vitest:
+      specifier: ^1.1.0
+      version: 1.1.0
+    @vitest/coverage-v8:
+      specifier: ^1.1.0
+      version: 1.1.0
