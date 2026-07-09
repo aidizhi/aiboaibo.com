@@ -1,0 +1,366 @@
+/**
+ * animations.css
+ * =====================================================================
+ * CSS3 动画关键帧库 · CSS Art Studio
+ * ---------------------------------------------------------------------
+ * 本文件提供 10 个开箱即用的 CSS3 动画关键帧（@keyframes）及对应工具类，
+ * 涵盖淡入淡出、滑动、缩放、弹跳、旋转、脉冲、抖动、翻转等常见动效。
+ *
+ * 设计目标：
+ *   1. 纯 CSS3 实现，零 JavaScript 依赖；
+ *   2. 与项目设计令牌（--primary / --secondary / --accent 等）保持一致；
+ *   3. 完整尊重 prefers-reduced-motion，关爱晕动症用户；
+ *   4. 类名采用 `.animate-*` 前缀，语义清晰，便于组合使用。
+ *
+ * 用法示例：
+ *   <div class="animate-fadeIn">我会淡入显示</div>
+ *   <button class="animate-bounce">我会弹跳</button>
+ *   <div class="animate-zoomIn animate-duration-500">500ms 缩放进入</div>
+ *
+ * 依赖：utilities.css 中定义的 CSS 自定义属性（颜色令牌）。
+ * =====================================================================
+ */
+
+/* ---------------------------------------------------------------------
+ * 主题设计令牌（与全局保持一致，便于动画复用）
+ * ------------------------------------------------------------------ */
+:root {
+  /* 主题色 */
+  --primary: #7c3aed;
+  --secondary: #ec4899;
+  --accent: #f97316;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+
+  /* 动画参数 */
+  --anim-duration: 600ms;
+  --anim-timing: cubic-bezier(0.22, 1, 0.36, 1);
+  --anim-delay: 0ms;
+}
+
+/* ---------------------------------------------------------------------
+ * 1. fadeIn · 淡入
+ * 元素从透明逐渐变为完全可见，常用于内容入场。
+ * ------------------------------------------------------------------ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 2. fadeOut · 淡出
+ * 元素从完全可见逐渐变为透明，常用于内容退场。
+ * ------------------------------------------------------------------ */
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 3. slideUp · 向上滑入
+ * 元素自下方透明滑入，配合 transform 实现位移，性能更佳。
+ * ------------------------------------------------------------------ */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 4. slideDown · 向下滑入
+ * 元素自上方透明滑入，适合下拉菜单与折叠面板展开。
+ * ------------------------------------------------------------------ */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 5. zoomIn · 缩放进入
+ * 元素从 50% 缩放并带透明度变化放大至原始尺寸，富有活力。
+ * ------------------------------------------------------------------ */
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 6. bounce · 弹跳
+ * 元素在垂直方向多次反弹，模拟自由落体弹跳，活泼俏皮。
+ * ------------------------------------------------------------------ */
+@keyframes bounce {
+  0%,
+  20%,
+  53%,
+  80%,
+  100% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  40%,
+  43% {
+    transform: translateY(-30px);
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+  }
+
+  70% {
+    transform: translateY(-15px);
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+  }
+
+  90% {
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 7. rotate · 旋转
+ * 元素绕中心点旋转一周（360°），适合加载图标与装饰元素。
+ * ------------------------------------------------------------------ */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 8. pulse · 脉冲
+ * 元素以原点为中心轻微放大再回弹，形成呼吸般的脉冲节奏。
+ * ------------------------------------------------------------------ */
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 9. shake · 抖动
+ * 元素在水平方向左右快速抖动，常用于错误提示与表单校验反馈。
+ * ------------------------------------------------------------------ */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-8px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 10. flip · 翻转
+ * 元素绕 Y 轴翻转 180°，配合 backface-visibility 可实现 3D 翻转卡片。
+ * ------------------------------------------------------------------ */
+@keyframes flip {
+  from {
+    transform: perspective(400px) rotateY(0deg);
+  }
+
+  to {
+    transform: perspective(400px) rotateY(180deg);
+  }
+}
+
+/* =====================================================================
+ * 动画工具类
+ * ---------------------------------------------------------------------
+ * 每个关键帧对应一个 `.animate-*` 类，默认以 --anim-duration 为时长、
+ * --anim-timing 为缓动函数播放一次。可通过下方「时长 / 延迟 / 重复」
+ * 工具类自由组合微调。
+ * ===================================================================== */
+
+/* 淡入 */
+.animate-fadeIn {
+  animation-name: fadeIn;
+  animation-duration: var(--anim-duration);
+  animation-timing-function: var(--anim-timing);
+  animation-delay: var(--anim-delay);
+  animation-fill-mode: both;
+}
+
+/* 淡出 */
+.animate-fadeOut {
+  animation-name: fadeOut;
+  animation-duration: var(--anim-duration);
+  animation-timing-function: var(--anim-timing);
+  animation-delay: var(--anim-delay);
+  animation-fill-mode: both;
+}
+
+/* 向上滑入 */
+.animate-slideUp {
+  animation-name: slideUp;
+  animation-duration: var(--anim-duration);
+  animation-timing-function: var(--anim-timing);
+  animation-delay: var(--anim-delay);
+  animation-fill-mode: both;
+}
+
+/* 向下滑入 */
+.animate-slideDown {
+  animation-name: slideDown;
+  animation-duration: var(--anim-duration);
+  animation-timing-function: var(--anim-timing);
+  animation-delay: var(--anim-delay);
+  animation-fill-mode: both;
+}
+
+/* 缩放进入 */
+.animate-zoomIn {
+  animation-name: zoomIn;
+  animation-duration: var(--anim-duration);
+  animation-timing-function: var(--anim-timing);
+  animation-delay: var(--anim-delay);
+  animation-fill-mode: both;
+}
+
+/* 弹跳 */
+.animate-bounce {
+  animation-name: bounce;
+  animation-duration: 1s;
+  animation-timing-function: var(--anim-timing);
+  animation-delay: var(--anim-delay);
+  animation-fill-mode: both;
+}
+
+/* 旋转 */
+.animate-rotate {
+  animation-name: rotate;
+  animation-duration: 1s;
+  animation-timing-function: linear;
+  animation-delay: var(--anim-delay);
+  animation-fill-mode: both;
+}
+
+/* 脉冲 */
+.animate-pulse {
+  animation-name: pulse;
+  animation-duration: 2s;
+  animation-timing-function: var(--anim-timing);
+  animation-delay: var(--anim-delay);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+/* 抖动 */
+.animate-shake {
+  animation-name: shake;
+  animation-duration: 0.8s;
+  animation-timing-function: var(--anim-timing);
+  animation-delay: var(--anim-delay);
+  animation-fill-mode: both;
+}
+
+/* 翻转 */
+.animate-flip {
+  animation-name: flip;
+  animation-duration: 0.8s;
+  animation-timing-function: var(--anim-timing);
+  animation-delay: var(--anim-delay);
+  animation-fill-mode: both;
+  backface-visibility: hidden;
+}
+
+/* =====================================================================
+ * 动画时长工具类（毫秒）
+ * ===================================================================== */
+.animate-duration-300 { animation-duration: 300ms; }
+.animate-duration-500 { animation-duration: 500ms; }
+.animate-duration-700 { animation-duration: 700ms; }
+.animate-duration-1000 { animation-duration: 1000ms; }
+.animate-duration-1500 { animation-duration: 1500ms; }
+
+/* =====================================================================
+ * 动画延迟工具类（毫秒）
+ * ===================================================================== */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+.animate-delay-1000 { animation-delay: 1000ms; }
+
+/* =====================================================================
+ * 动画重复次数工具类
+ * ===================================================================== */
+.animate-once { animation-iteration-count: 1; }
+.animate-twice { animation-iteration-count: 2; }
+.animate-infinite { animation-iteration-count: infinite; }
+
+/* =====================================================================
+ * 缓动函数工具类
+ * ===================================================================== */
+.animate-ease-linear { animation-timing-function: linear; }
+.animate-ease-in { animation-timing-function: cubic-bezier(0.42, 0, 1, 1); }
+.animate-ease-out { animation-timing-function: cubic-bezier(0, 0, 0.58, 1); }
+.animate-ease-in-out { animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1); }
+.animate-ease-bounce { animation-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+
+/* =====================================================================
+ * 无障碍：尊重用户的减少动态偏好
+ * 当用户在系统中开启「减少动态效果」时，关闭所有动画，避免眩晕。
+ * ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

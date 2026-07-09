@@ -1,0 +1,49 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "comment-empty-line-before": [
+      "always",
+      {
+        "except": ["first-nested"],
+        "ignore": ["stylelint-commands", "after-comment"]
+      }
+    ],
+    "comment-whitespace-inside": "always",
+    "color-hex-length": "short",
+    "color-named": "never",
+    "color-no-hex": null,
+    "font-family-name-quotes": "always-where-recommended",
+    "function-url-quotes": "always",
+    "length-zero-no-unit": true,
+    "unit-allowed-list": ["em", "rem", "px", "%", "vh", "vw", "deg", "s", "ms", "fr", "turn", "dvh"],
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": ["keyframes", "media", "supports", "font-face", "import", "charset"]
+      }
+    ],
+    "no-descending-specificity": null,
+    "no-duplicate-selectors": true,
+    "no-empty-source": true,
+    "selector-class-pattern": "^[a-zA-Z][a-zA-Z0-9\\\\:-]*$",
+    "selector-max-id": 1,
+    "max-nesting-depth": 4,
+    "declaration-block-no-redundant-longhand-properties": true,
+    "declaration-block-single-line-max-declarations": 3,
+    "shorthand-property-no-redundant-values": true,
+    "alpha-value-notation": "number",
+    "keyframes-name-pattern": "^[a-zA-Z][a-zA-Z0-9]*$",
+    "value-keyword-case": [
+      "lower",
+      {
+        "ignoreProperties": ["composes"],
+        "camelCaseSvgKeywords": true
+      }
+    ],
+    "property-no-vendor-prefix": null,
+    "value-no-vendor-prefix": null,
+    "media-feature-name-no-unknown": true,
+    "media-feature-range-notation": "prefix"
+  },
+  "ignoreFiles": ["node_modules/**/*", "dist/**/*", "**/*.min.css"]
+}
